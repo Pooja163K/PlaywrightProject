@@ -1,16 +1,17 @@
-import {test,expect} from '@playwright/test'
-import { HomePage } from '../pages/HomePage';
-import { ProductPage } from '../pages/ProductPage';
-import { CartPage } from '../pages/CartPage';
+//import {test,expect} from '@playwright/test'
+import {test,expect} from '../fixtures/pageFixture'
+// import { HomePage } from '../pages/HomePage';
+// import { ProductPage } from '../pages/ProductPage';
+// import { CartPage } from '../pages/CartPage';
 import { products } from '../test-data/product';
-import { LoginPage } from '../pages/LoginPage';
+//import { LoginPage } from '../pages/LoginPage';
 import { users } from '../test-data/user';
 
 test.use({storageState: 'playwright/.auth/user.json'})
 
-test('search and verify', async({page})=>{
-     const homePage = new HomePage(page);
-     const productPage = new ProductPage(page);
+test('search and verify', async({page,homePage,productPage,loginPage})=>{
+    //  const homePage = new HomePage(page);
+    //  const productPage = new ProductPage(page);
        await homePage.navigateToHomePage();
      await homePage.search(products.pliers.productName);
      await expect(homePage.searchedProduct).toHaveText(products.pliers.productName);
@@ -18,10 +19,10 @@ test('search and verify', async({page})=>{
      await expect(productPage.searchedProduct).toHaveText(products.pliers.productName);
 })
 
-test('add to cart', async({page})=>{
- const homePage = new HomePage(page);
-     const productPage = new ProductPage(page);
-     const cartPage = new CartPage(page);
+test('add to cart', async({page,homePage,productPage,loginPage,cartPage})=>{
+//  const homePage = new HomePage(page);
+//      const productPage = new ProductPage(page);
+//      const cartPage = new CartPage(page);
        await homePage.navigateToHomePage();
      await homePage.search(products.pliers.productName);
      await homePage.firstProduct.click();
