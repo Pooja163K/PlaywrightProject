@@ -38,13 +38,19 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      testMatch: '**/*.ui.spec.ts',
+      use: { ...devices['Desktop Chrome'],
+        baseURL: 'https://practicesoftwaretesting.com/',
+       },
     },
 
-    // {
-    //   name: 'firefox',
-    //   use: { ...devices['Desktop Firefox'] },
-    // },
+    {
+      name: 'api',
+      testMatch: '**/*.api.spec.ts',
+      use: { ...devices['Desktop Firefox'],
+        baseURL: 'https://api.practicesoftwaretesting.com'
+       },
+    },
 
     // {
     //   name: 'webkit',
