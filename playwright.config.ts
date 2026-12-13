@@ -27,7 +27,7 @@ export default defineConfig({
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
      baseURL: 'https://practicesoftwaretesting.com/',
-    headless: false,
+    headless: true,
      testIdAttribute:'data-test',
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
@@ -38,13 +38,19 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      testMatch: '**/*.ui.spec.ts',
+      use: { ...devices['Desktop Chrome'],
+        baseURL: 'https://practicesoftwaretesting.com/',
+       },
     },
 
-    // {
-    //   name: 'firefox',
-    //   use: { ...devices['Desktop Firefox'] },
-    // },
+    {
+      name: 'api',
+      testMatch: '**/*.api.spec.ts',
+      use: { ...devices['Desktop Firefox'],
+        baseURL: 'https://api.practicesoftwaretesting.com'
+       },
+    },
 
     // {
     //   name: 'webkit',

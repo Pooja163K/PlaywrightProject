@@ -1,8 +1,12 @@
-
-# Playwright
+# Dependencies and reports
 node_modules/
 /test-results/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Authentication state
 /playwright/.auth/
+
+# Test credentials
+test-data/user.ts
