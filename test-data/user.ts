@@ -1,7 +1,7 @@
 export const users = {
 
     validUser : {
-        email:'pooja.l@gmail.com',
+        email:'pooja.m@gmail.com',
         password: 'Poojaa@1'
     },
 
