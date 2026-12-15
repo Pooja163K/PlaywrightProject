@@ -6,7 +6,7 @@ node_modules/
 /playwright/.cache/
 
 # Authentication state
-/playwright/.auth/
+#/playwright/.auth/
 
 # Test credentials
 test-data/user.ts
