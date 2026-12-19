@@ -16,9 +16,9 @@ test('Api-UI integration', async ({ request, page ,homePage, loginPage}) => {
     ];
 
     // Step 3: Generate unique email
-    // const uniqueId = randomUUID().slice(0, 8);
+     const uniqueId = `${Date.now()}${Math.floor(Math.random() * 100000)}`
 
-    const email = `${firstName.toLowerCase()}.${lastName.toLowerCase()}@gmail.com`;
+    const email = `${firstName.toLowerCase()}.${lastName.toLowerCase()}.${uniqueId}@gmail.com`;
     const password = 'Poojaa@1'
 
     const response = await request.post('https://api.practicesoftwaretesting.com/users/register',

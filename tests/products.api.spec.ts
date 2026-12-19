@@ -1,7 +1,7 @@
 import {test,expect, request} from '@playwright/test'
 import { users } from '../test-data/user';
 
-test.skip('verify product API with hardcoded URL',async({request})=>{
+test('verify product API with hardcoded URL',async({request})=>{
 
     const response = await request.get  ('https://api.practicesoftwaretesting.com/products');
     expect (response.status()).toBe(200);

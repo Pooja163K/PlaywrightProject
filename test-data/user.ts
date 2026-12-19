@@ -1,8 +1,8 @@
 export const users = {
 
     validUser : {
-        email:'pooja.m@gmail.com',
-        password: 'Poojaa@1'
+        email: process.env.TEST_EMAIL??'',//'customer@practicesoftwaretesting.com',
+        password: process.env.TEST_PASSWORD??''//welcome01'
     },
 
     invalidUser : [
