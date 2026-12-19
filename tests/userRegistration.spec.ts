@@ -21,7 +21,7 @@ test('registration', async ({ page }) => {
    // const uniqueId = randomUUID().slice(0, 8);
 
     const email = `${firstName.toLowerCase()}.${lastName.toLowerCase()}@gmail.com`;
-    const password = 'defopqsshh23';
+    const password = 'welcome01';
 
 
   await page.goto('https://practicesoftwaretesting.com/');
